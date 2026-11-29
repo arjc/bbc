@@ -1,24 +1,5 @@
-<style>
-body {
-	background: #111; color: #fee8f3; margin: 0; font: 15em "Courier New";
-	display: grid; place-items: center; cursor: none; text-align: center;
-}
-</style> 
-<main id="clock">
-	<span style="font-size: 6rem;">Big Black Clock</span> 
-	<br />
-	<span style="font-size: 3rem;">By Jaaran Jimbrootan Jibesh</span>
-</main>
-<script> 
-	let w; 
-    setInterval( () => { 
-		const d = new Date(); 
-		document.getElementById("clock").textContent = 
-			`${d.getHours()%12||12}:${d.getMinutes()<10?'0':''}${d.getMinutes()}:${d.getSeconds()<10?'0':''}${d.getSeconds()}`;
-	}, 1000);
-	const wake = async () => {
-		if (navigator.wakeLock && !document.hidden && !w) (w = await navigator.wakeLock.request("screen")).onrelease = () => (w = null);
-    } 
-    document.onvisibilitychange = () => document.hidden ? (w?.release(), (w = null)) : wake();
-    wake(); 
-</script>
+<style>body { background: #111; color: #fee8f3; margin: 0; font: 15em "Courier New"; display: grid; place-items: center; cursor: none; text-align: center; }</style><main id="clock">
+<span style="font-size: 6rem;">Big Black Clock</span><br /><span style="font-size: 3rem;">By Jaaran Jimbrootan Jibesh</span></main><script> let w; setInterval( () => { const d = new Date(); 
+document.getElementById("clock").textContent = `${d.getHours()%12||12}:${d.getMinutes()<10?'0':''}${d.getMinutes()}:${d.getSeconds()<10?'0':''}${d.getSeconds()}`; }, 1000);
+const wake = async () => { if (navigator.wakeLock && !document.hidden && !w) (w = await navigator.wakeLock.request("screen")).onrelease = () => (w = null); } 
+document.onvisibilitychange = () => document.hidden ? (w?.release(), (w = null)) : wake(); wake(); </script>
